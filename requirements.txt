@@ -1,0 +1,8 @@
+# Dashboard dependencies. Streamlit Community Cloud installs exactly this file,
+# so it must not list confluent-kafka (the dashboard never touches Kafka).
+# Producer and consumers: pip install -r requirements-pipeline.txt
+psycopg[binary]==3.3.9
+pandas==3.1.2
+plotly==7.2.0
+streamlit==1.68.0
+python-dotenv==1.2.4

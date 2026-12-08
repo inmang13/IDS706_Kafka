@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# virtual environments
+venv/
+.venv/
+env/
+
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs (consumer reconnect messages can contain the DB hostname)
+*.log
