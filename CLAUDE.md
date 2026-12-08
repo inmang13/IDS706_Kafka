@@ -56,7 +56,8 @@ Deployed on Streamlit Community Cloud: `DATABASE_URL` comes from `st.secrets` (t
 ## Configuration (`.env`)
 
 - `KAFKA_BOOTSTRAP`: default `localhost:9092`
-- `DATABASE_URL`: default `postgresql://sewer:sewer@localhost:5432/sewerwatch`
+- `POSTGRES_PASSWORD`: required local-only password for the Docker Postgres service
+- `DATABASE_URL`: required; the `.env.example` template uses `POSTGRES_PASSWORD` for local Docker Postgres
 - `EVENTS_PER_SEC`: producer rate
 
 ## Stack

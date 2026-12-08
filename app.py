@@ -38,7 +38,11 @@ def database_url() -> str:
     except Exception:          # no secrets.toml at all
         pass
     load_dotenv()
-    return os.getenv("DATABASE_URL", "postgresql://sewer:sewer@localhost:5432/sewerwatch")
+    url = os.getenv("DATABASE_URL")
+    if not url:
+        st.error("Set DATABASE_URL in Streamlit secrets or in your .env file.")
+        st.stop()
+    return url
 
 
 @st.cache_resource(show_spinner=False)

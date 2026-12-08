@@ -24,7 +24,9 @@ load_dotenv()
 TOPIC = "sewer-flow"
 GROUP_ID = "storage"
 KAFKA_BOOTSTRAP = os.getenv("KAFKA_BOOTSTRAP", "localhost:9092")
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://sewer:sewer@localhost:5432/sewerwatch")
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL is not set; copy .env.example to .env and configure it.")
 BATCH_SIZE = 50
 BATCH_SECONDS = 1.0
 POLL_SECONDS = 0.2           # short, so the 1 s flush and Ctrl+C stay responsive

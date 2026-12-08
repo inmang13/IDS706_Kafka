@@ -82,7 +82,10 @@ Requires Docker and Python 3.13.
 # one-time setup
 python -m venv .venv
 .venv/Scripts/pip install -r requirements-pipeline.txt   # macOS/Linux: .venv/bin/pip
-cp .env.example .env                                     # set DATABASE_URL (local Docker or Neon)
+cp .env.example .env
+# Set POSTGRES_PASSWORD in .env to a local-only alphanumeric password.
+# DATABASE_URL expands that value for local Docker Postgres. For Neon, replace
+# DATABASE_URL with Neon's connection string and keep ?sslmode=require.
 ```
 
 Then, from the project root (add `PY=.venv/Scripts/python` to each command that runs Python, or `PY=.venv/bin/python` on macOS/Linux):
@@ -102,6 +105,8 @@ make dashboard   # terminal 4: Streamlit at http://localhost:8501
 ### Deploying the dashboard
 
 The deployed dashboard runs on Streamlit Community Cloud and reads from Neon. `requirements.txt` holds only the dashboard's dependencies; the Kafka client lives in `requirements-pipeline.txt`. In the app's settings, set the secret `DATABASE_URL` to the Neon connection string, keeping `?sslmode=require` (see `.streamlit/secrets.toml.example`). Kafka, the producer and the consumers keep running locally with the same `DATABASE_URL`. The cloud dashboard shows fresh data only while they run.
+
+For the submitted URL to open without signing in, set the app's visibility in Streamlit Community Cloud under **App settings → Sharing → Who can view this app** to **This app is public and searchable**. Verify the URL in a signed-out browser; this access setting is managed by Streamlit Cloud, not by repository files.
 
 ## Outcome
 
