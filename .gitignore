@@ -22,3 +22,4 @@ Thumbs.db
 
 # logs (consumer reconnect messages can contain the DB hostname)
 *.log
+.neon
